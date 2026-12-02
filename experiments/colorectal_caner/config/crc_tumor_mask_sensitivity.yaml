@@ -1,0 +1,14 @@
+project:
+  output_root: /data2/alif/ST-DISTAL/st_distal_crc_cci/results/crc_tumor_mask_sensitivity
+  random_seed: 42
+
+inputs:
+  biological_validation_root: /data2/alif/ST-DISTAL/st_distal_crc_cci/results/crc_biological_validation
+
+analysis:
+  bin_size_um: 16
+  minimum_component_bins: 10
+  block_size_um: 128
+  bootstrap_iterations: 1000
+  primary_boundary_width_um: 50
+  secondary_boundary_widths_um: [32, 50, 64, 100]

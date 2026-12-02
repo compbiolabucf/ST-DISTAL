@@ -1,0 +1,30 @@
+project:
+  output_root: /data2/alif/ST-DISTAL/st_distal_crc_cci/results/crc_biological_validation
+  random_seed: 42
+
+inputs:
+  visium_16um: /data2/alif/ST-DISTAL/data/st_distal_crc_cci/visium_hd_crc/binned_outputs/square_016um
+  reference_counts: /data2/alif/ST-DISTAL/data/st_distal_crc_cci/gse132465/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz
+  reference_annotation: /data2/alif/ST-DISTAL/data/st_distal_crc_cci/gse132465/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz
+  st_distal_proportions: /data2/alif/ST-DISTAL/st_distal_crc_cci/results/runs/crc_16um_1000_epochs_all_spots/deconvolution/proportions.tsv.gz
+  st_distal_reference_matrix: /data2/alif/ST-DISTAL/st_distal_crc_cci/results/runs/crc_16um_1000_epochs_all_spots/inputs/sc_data/sc_data.tsv
+
+spatial:
+  bin_size_um: 16
+  min_gene_bins: 10
+  qc_lower_quantile: 0.01
+  hvg_count: 2000
+  pca_components: 50
+  neighbors: 15
+  leiden_resolutions: [0.3, 0.5, 0.8, 1.0]
+  final_leiden_resolution: 0.5
+  min_tumor_component_bins: 10
+  boundary_distance_um: 50
+  spatial_block_size_um: 128
+  bootstrap_iterations: 1000
+
+tumor_signature:
+  reference_cells_per_class: 400
+  top_genes: 40
+  min_fraction_tumor_cells: 0.05
+  min_log2_fold_change: 0.5

@@ -1,0 +1,102 @@
+project:
+  run_name: crc_16um_1000_epochs_all_spots
+  seed: 20260805
+  output_root: /data2/alif/ST-DISTAL/st_distal_crc_cci/results
+  overwrite: false
+
+data:
+  visium_root: /data2/alif/ST-DISTAL/data/st_distal_crc_cci/visium_hd_crc
+  scrna_counts: /data2/alif/ST-DISTAL/data/st_distal_crc_cci/gse132465/GSE132465_GEO_processed_CRC_10X_raw_UMI_count_matrix.txt.gz
+  scrna_annotation: /data2/alif/ST-DISTAL/data/st_distal_crc_cci/gse132465/GSE132465_GEO_processed_CRC_10X_cell_annotation.txt.gz
+  st_distal_code_root: /data2/alif/ST-DISTAL/ST-DISTAL
+
+spatial:
+  bin_size_um: 16
+  use_in_tissue_only: true
+  selection: all_in_tissue  # top_counts or all_in_tissue
+  max_spatial_bins: null # set null with all_in_tissue only if memory is sufficient
+
+reference:
+  max_cells_per_broad_type: 400
+  min_cells_per_broad_type: 1
+  marker_genes_per_type: 80
+  include_canonical_marker_genes: true
+  include_lr_target_genes: true
+
+st_distal:
+  use_external_marker_genes: true
+  generate_new_pseudo_spots: true
+  pseudo_spots: 200000
+  min_cells_per_pseudo_spot: 2
+  max_cells_per_pseudo_spot: 6
+  max_cell_types_per_pseudo_spot: 4
+  n_jobs: 8
+  device: cuda:0  # CPU, cuda:0, cuda:1, ...
+
+  data_normalization:
+    normalize: true
+    log: true
+    scale: false
+
+  integration_for_adj:
+    batch_removal_method: null
+    dim: 30
+    dimensionality_reduction_method: PCA
+    scale: true
+
+  inter_exp_adj:
+    find_neighbor_method: MNN
+    dist_method: cosine
+    corr_dist_neighbors: 20
+
+  real_intra_exp_adj:
+    find_neighbor_method: MNN
+    dist_method: cosine
+    corr_dist_neighbors: 10
+    PCA_dimensionality_reduction: false
+    dim: 50
+
+  pseudo_intra_exp_adj:
+    find_neighbor_method: MNN
+    dist_method: cosine
+    corr_dist_neighbors: 20
+    PCA_dimensionality_reduction: false
+    dim: 50
+
+  spatial_adj:
+    link_method: soft
+    space_dist_threshold: 2
+
+  integration_for_feature:
+    batch_removal_method: null
+    dimensionality_reduction_method: null
+    dim: 80
+    scale: true
+
+  gcn:
+    epochs: 1000
+    dim: 80
+    common_hid_layers_num: 1
+    fcnn_hid_layers_num: 1
+    dropout: 0
+    learning_rate_SGD: 0.2
+    weight_decay_SGD: 0.0003
+    momentum: 0.9
+    dampening: 0
+    nesterov: true
+    early_stopping_patience: 15
+    clip_grad_max_norm: 1
+    show_progress: true
+    print_loss_epoch_step: 10
+
+metrics:
+  marker_genes:
+    Tumor_epithelial: [EPCAM, KRT8, KRT18, KRT19, CEACAM5, CEACAM6]
+    Normal_epithelial: [PIGR, MUC2, FABP1, KRT20]
+    Fibroblast: [COL1A1, COL1A2, DCN, COL3A1, LUM]
+    Endothelial: [PECAM1, VWF, EMCN, KDR]
+    Myeloid: [LST1, TYROBP, C1QA, C1QB, C1QC, FCER1G, SPP1]
+    T_NK: [CD3D, CD3E, TRAC, NKG7, GNLY]
+    B_Plasma: [CD79A, MS4A1, CD37, JCHAIN, MZB1]
+    Mast: [TPSAB1, TPSB2, KIT]
+    Smooth_muscle: [ACTA2, TAGLN, MYL9, RGS5]
